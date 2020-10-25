@@ -38,6 +38,6 @@ root# service postgresql start
 ```
 
 ```bash
-root# createdb -O postgres mydb
+root# createdb -U postgres -O postgres mydb
 root# psql "postgres://postgres:postgres@localhost/mydb"
 ```
