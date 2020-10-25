@@ -41,3 +41,33 @@ root# service postgresql start
 root# createdb -U postgres -O postgres mydb
 root# psql "postgres://postgres:postgres@localhost/mydb"
 ```
+
+`.env`ファイルに`DATABASE_URL=postgres://postgres:postgres@localhost/mydb`を追加．
+
+`diesel`のセットアップを行う．
+
+```bash
+root# diesel setup
+root# diesel migration generate create_users
+```
+
+`up.sql`に以下を追記．
+
+```sql
+CREATE TABLE users (
+  id   SERIAL  PRIMARY KEY,
+  name VARCHAR NOT NULL
+);
+```
+
+データベース起動
+
+```bash
+root# diesel migration run
+```
+
+サーバー起動
+
+```bash
+root# cargo run
+```
