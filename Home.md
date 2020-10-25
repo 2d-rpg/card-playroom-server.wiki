@@ -2,6 +2,8 @@ Welcome to the card-playroom-server wiki!
 
 actix-webの[サンプルコード](https://github.com/actix/examples)
 
+## セットアップ手順
+
 PostgreSQLを起動し，ユーザpostgresに移動
 
 ```bash
@@ -74,6 +76,8 @@ root# cargo run # local-container間の同期が早い場合
 root# cargo run --target-dir /tmp/target # local-container間の同期が遅い場合
 ```
 
+データ追加(createRoom)
+
 ```graphql
 mutation {
   createRoom(name: "hoge") {
@@ -81,6 +85,8 @@ mutation {
   }
 }
 ```
+
+データ取得
 
 ```graphql
 query {
