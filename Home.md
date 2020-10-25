@@ -49,13 +49,13 @@ root# psql "postgres://postgres:postgres@localhost/mydb"
 
 ```bash
 root# diesel setup
-root# diesel migration generate create_users
+root# diesel migration generate create_rooms
 ```
 
 `up.sql`に以下を追記．
 
 ```sql
-CREATE TABLE users (
+CREATE TABLE rooms (
   id   SERIAL  PRIMARY KEY,
   name VARCHAR NOT NULL
 );
@@ -76,7 +76,7 @@ root# cargo run --target-dir /tmp/target # local-container間の同期が遅い�
 
 ```graphql
 mutation {
-  createUser(name: "hoge") {
+  createRoom(name: "hoge") {
     id, name
   }
 }
@@ -84,6 +84,6 @@ mutation {
 
 ```graphql
 query {
-  users{id, name}
+  rooms{id, name}
 }
 ```
