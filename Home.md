@@ -10,6 +10,7 @@ root# su - postgres
 ```
 
 PostgreSQLを実行し，デフォルト役割`postgres`のパスワードを変更する．
+rootに戻る．
 
 ```bash
 postgres$ psql
@@ -69,5 +70,20 @@ root# diesel migration run
 サーバー起動
 
 ```bash
-root# cargo run
+root# cargo run # local-container間の同期が早い場合
+root# cargo run --target-dir /tmp/target # local-container間の同期が遅い場合
+```
+
+```graphql
+mutation {
+  createUser(name: "hoge") {
+    id, name
+  }
+}
+```
+
+```graphql
+query {
+  users{id, name}
+}
 ```
