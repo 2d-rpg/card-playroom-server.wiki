@@ -12,7 +12,7 @@ vscodeで`Reopen in Container`する
 
 ```bash
 root# diesel setup
-root# diesel migration generate create_rooms
+root# diesel migration generate create_rooms # 既にある作成済みの場合は必要なし
 ```
 
 `up.sql`に以下を追記．
@@ -20,7 +20,8 @@ root# diesel migration generate create_rooms
 ```sql
 CREATE TABLE rooms (
   id   SERIAL  PRIMARY KEY,
-  name VARCHAR NOT NULL
+  name VARCHAR NOT NULL,
+  players TEXT[] NOT NULL
 );
 ```
 
@@ -37,12 +38,24 @@ root# cargo run # local-container間の同期が早い場合
 root# cargo run --target-dir /tmp/target # local-container間の同期が遅い場合
 ```
 
-データ追加(createRoom)
+データ追加
+
+- createRoom(ルーム作成)
 
 ```graphql
 mutation {
-  createRoom(name: "hoge") {
-    id, name
+  createRoom(name: "hoge", player: "fuga") {
+    id, name, players
+  }
+}
+```
+
+- enterRoom(ルーム参加)
+
+```graphql
+mutation {
+  enterRoom(player: "piyo", roomId: 1) {
+    id, name, players
   }
 }
 ```
@@ -51,6 +64,22 @@ mutation {
 
 ```graphql
 query {
-  rooms{id, name}
+  rooms{id, name, players}
 }
+```
+
+http://0.0.0.0:8080 にサーバーが建てられる．
+
+## データベースの変更と確認方法
+
+`up.sql`を変更した場合，以下のコマンドでデータベースの更新を行う．
+
+```bash
+diesel database reset
+```
+
+上記の変更後，`schema.rs`の変更が自動で行われ，以下のコマンドでデータベースのスキーマを確認できる．
+
+```bash
+diesel print-schema
 ```
