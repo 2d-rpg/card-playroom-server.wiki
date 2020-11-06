@@ -12,7 +12,7 @@ vscodeで`Reopen in Container`する
 
 ```bash
 root# diesel setup
-root# diesel migration generate create_rooms # 既にある作成済みの場合は必要なし
+root# diesel migration generate create_rooms # 既に作成済みの場合は必要なし
 ```
 
 `up.sql`に以下を追記．
